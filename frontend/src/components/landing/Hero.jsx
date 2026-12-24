@@ -18,7 +18,7 @@ export default function Hero({ onStart }) {
           <Sparkles size={19} className="text-green-300" /> AI-powered trip planning
         </p>
         <h1 className="text-[clamp(2.55rem,7vw,6rem)] leading-[1.04] font-bold tracking-[-.055em]">
-          Plan smarter.<br />Travel better<span className="text-emerald">.</span>
+          hello .<br />Travel better<span className="text-emerald">.</span>
         </h1>
         <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-white/95 md:text-xl">
           Create personalized, budget-aware and season-aware travel plans. Know where to go, when to travel, and how much your adventure may cost.
