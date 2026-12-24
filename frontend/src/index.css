@@ -1,0 +1,23 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B253A;
+  --color-emerald: #22C55E;
+}
+body {
+  color: var(--color-navy);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+button { cursor: pointer; }
+.wrap { width: min(88%, 1180px); margin-inline: auto; }
+.action {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald px-6 py-3 font-semibold text-navy transition hover:bg-green-300;
+}
+h2 { @apply text-3xl font-bold tracking-tight md:text-[2.65rem] md:leading-tight; }
+.kicker { @apply mb-3 text-xs font-bold uppercase tracking-[.17em] text-green-700; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .scene { animation: reveal .5s ease-out; }
+  @keyframes reveal { from { opacity: .5; } }
+}
+
