@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 ﻿import {
   CalendarX, Wallet, CloudRain, Map, Sparkles, Calculator, CloudSun,
   Route, ClipboardCheck, Compass, ArrowRight,
@@ -83,11 +84,11 @@ export function HowItWorks() {
   )
 }
 
-export function CallToAction({ onStart }) {
+export function CallToAction() {
   return (
     <section className="bg-navy px-5 py-16 text-center text-white">
       <h2>Where will you go next?</h2>
-      <button className="action mt-7" onClick={onStart}>Start Planning <ArrowRight size={18} /></button>
+      <Link className="action mt-7" to="/register">Start Planning <ArrowRight size={18} /></Link>
     </section>
   )
 }

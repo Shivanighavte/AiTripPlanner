@@ -1,12 +1,13 @@
+import { Link } from 'react-router-dom'
 ﻿import { useState } from 'react'
 import { ArrowUpRight, Menu, Navigation, X } from 'lucide-react'
 
-function Brand() {
+export function Brand({ to = '#home' }) {
   return (
-    <a href="#home" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+    <Link to={to} className="flex items-center gap-2 text-2xl font-bold tracking-tight">
       <Navigation className="size-8 fill-emerald text-emerald" />
       <span>TripPilot <span className="text-green-600">AI</span></span>
-    </a>
+    </Link>
   )
 }
 
@@ -16,14 +17,14 @@ function Links() {
   )
 }
 
-export function Navbar({ onLogin, onStart }) {
+export function Navbar() {
   const [open, setOpen] = useState(false)
   return (
     <header id="home" className="relative z-10 bg-white" onKeyDown={e => {
       if (e.key === 'Escape') setOpen(false)
     }}>
       <div className="wrap flex h-18 items-center justify-between lg:h-20" onClick={e => {
-        if (e.target.closest('a, nav button')) setOpen(false)
+        if (e.target.closest('a')) setOpen(false)
       }}>
         <Brand />
         <button aria-label="Toggle navigation" aria-expanded={open} aria-controls="navigation"
@@ -32,8 +33,8 @@ export function Navbar({ onLogin, onStart }) {
         </button>
         <nav id="navigation" className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col gap-5 bg-white px-[6%] py-6 font-semibold shadow-lg lg:static lg:flex lg:flex-1 lg:flex-row lg:items-center lg:p-0 lg:shadow-none`}>
           <div className="flex flex-col gap-5 lg:mx-auto lg:flex-row lg:gap-10"><Links /></div>
-          <button className="text-left hover:text-green-700" onClick={onLogin}>Login</button>
-          <button className="action" onClick={onStart}>Get Started <ArrowUpRight size={18} /></button>
+          <Link className="text-left hover:text-green-700" to="/login">Login</Link>
+          <Link className="action" to="/register">Get Started <ArrowUpRight size={18} /></Link>
         </nav>
       </div>
     </header>
