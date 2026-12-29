@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 ﻿import { useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
 import lake from '../../assets/lake.jpg'
@@ -6,7 +7,7 @@ import peak from '../../assets/peak.jpg'
 
 const scenes = [lake, hills, peak]
 
-export default function Hero({ onStart }) {
+export default function Hero() {
   const [index, setIndex] = useState(0)
   return (
     <section className="relative isolate flex min-h-[clamp(600px,76svh,820px)] items-center bg-navy text-white">
@@ -24,7 +25,7 @@ export default function Hero({ onStart }) {
           Create personalized, budget-aware and season-aware travel plans. Know where to go, when to travel, and how much your adventure may cost.
         </p>
         <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-          <button onClick={onStart} className="action py-4">Start Planning <ArrowRight size={20} /></button>
+          <Link to="/register" className="action py-4">Start Planning <ArrowRight size={20} /></Link>
           <a href="#features" className="rounded-full border border-white/70 bg-navy/25 px-7 py-4 text-center font-semibold backdrop-blur-sm transition hover:bg-white hover:text-navy">Explore Features</a>
         </div>
       </div>
